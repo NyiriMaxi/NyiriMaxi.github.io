@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101619">
+  <meta name="description" content="Portfolio of Maximilián Nyíri, Computer Science Engineer and Artificial Intelligence MSc student focused on software engineering and applied AI.">
+  <title>Maximilián Nyíri — Software Engineer & Applied AI</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101619;
+      --panel: #182124;
+      --panel-2: #1d292b;
+      --ink: #edf2e8;
+      --muted: #a4b2aa;
+      --line: rgba(222, 237, 224, .14);
+      --accent: #c6f36a;
+      --accent-2: #8be0d0;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(16, 22, 25, .88);
+      backdrop-filter: blur(16px);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; gap: 11px; align-items: center; font-size: 14px; font-weight: 650; letter-spacing: -.02em; }
+    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: var(--bg); background: var(--accent); font: 700 13px var(--mono); }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 36px); color: var(--muted); font-size: 13px; }
+    .nav-links a:hover, .text-link:hover { color: var(--accent); }
+    .nav-cta { color: var(--accent) !important; }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; padding: 8px 13px; font: 13px var(--sans); }
+    .hero { position: relative; overflow: hidden; padding: clamp(76px, 11vw, 142px) 0 96px; }
+    .hero::after { content: ""; position: absolute; z-index: -1; width: 560px; height: 560px; right: -120px; top: -150px; border-radius: 50%; background: radial-gradient(circle, rgba(139,224,208,.12), transparent 68%); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 930px; margin: 24px 0 24px; font: 400 clamp(52px, 8.6vw, 112px)/.99 var(--serif); letter-spacing: -.065em; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .hero-copy { max-width: 660px; color: var(--muted); font-size: clamp(17px, 2vw, 20px); line-height: 1.65; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 34px; }
+    .button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 19px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .button.primary { border-color: var(--accent); background: var(--accent); color: #172019; font-weight: 700; }
+    .button.primary:hover { background: #d3ff7e; }
+    .arrow { font-size: 18px; line-height: 1; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 58px; color: var(--muted); font: 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 9px; }
+    .hero-meta span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); }
+    .section { padding: 100px 0; border-top: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 220px 1fr; gap: 48px; margin-bottom: 48px; }
+    .section-index { color: var(--accent); font: 12px var(--mono); letter-spacing: .08em; }
+    .section-title { margin: 0; font: 400 clamp(34px, 5vw, 58px)/1.08 var(--serif); letter-spacing: -.045em; }
+    .section-intro { max-width: 680px; margin: 18px 0 0; color: var(--muted); }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .project-card { min-height: 310px; display: flex; flex-direction: column; padding: 28px; border: 1px solid var(--line); border-radius: 5px; background: linear-gradient(145deg, rgba(255,255,255,.025), transparent 58%), var(--panel); transition: transform .25s ease, border-color .25s ease; }
+    .project-card:hover { transform: translateY(-4px); border-color: rgba(198,243,106,.55); }
+    .project-top { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; }
+    .project-number { color: var(--accent); font: 11px var(--mono); }
+    .project-type { color: var(--muted); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .08em; text-align: right; }
+    .project-card h3 { margin: 30px 0 11px; font: 400 29px/1.15 var(--serif); letter-spacing: -.03em; }
+    .project-card p { margin-bottom: 22px; color: var(--muted); font-size: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+    .tag { padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; color: #c4d0c8; font: 10px var(--mono); }
+    .project-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; color: var(--accent); font-size: 12px; }
+    .project-link:hover { color: #e0ffad; }
+    .project-card.featured { background: radial-gradient(ellipse at 100% 0, rgba(139,224,208,.10), transparent 45%), var(--panel); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
+    .about-copy { max-width: 600px; color: var(--muted); font-size: 16px; }
+    .about-copy p + p { margin-top: 17px; }
+    .pullquote { padding: 25px 0 0 25px; border-left: 1px solid var(--accent); color: var(--ink); font: 400 clamp(23px, 3vw, 34px)/1.25 var(--serif); letter-spacing: -.025em; }
+    .pullquote span { display: block; margin-top: 18px; color: var(--muted); font: 11px var(--mono); letter-spacing: .04em; }
+    .experience-list { border-top: 1px solid var(--line); }
+    .experience-item { display: grid; grid-template-columns: 220px 1fr 180px; gap: 28px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+    .experience-date { color: var(--muted); font: 11px var(--mono); }
+    .experience-item h3 { margin: 0 0 6px; font-size: 17px; font-weight: 550; }
+    .experience-item p { margin: 0; color: var(--muted); font-size: 13px; }
+    .experience-place { color: var(--accent-2); font-size: 12px; text-align: right; }
+    .skills-layout { display: grid; grid-template-columns: 220px 1fr; gap: 48px; }
+    .skill-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px 42px; }
+    .skill-group h3 { margin-bottom: 14px; color: var(--accent); font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .skill-group p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .contact { padding: 100px 0 88px; border-top: 1px solid var(--line); background: radial-gradient(ellipse at 90% 100%, rgba(198,243,106,.08), transparent 44%); }
+    .contact-grid { display: grid; grid-template-columns: 220px 1fr; gap: 48px; }
+    .contact h2 { max-width: 740px; margin: 0; font: 400 clamp(42px, 7vw, 86px)/1.02 var(--serif); letter-spacing: -.055em; }
+    .contact h2 em { color: var(--accent); font-style: normal; }
+    .contact-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .footer { padding: 22px 0; border-top: 1px solid var(--line); color: var(--muted); font: 10px var(--mono); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; }
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--max), calc(100% - 36px)); }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 71px; left: 0; right: 0; padding: 18px 18px 22px; border-bottom: 1px solid var(--line); background: var(--bg); flex-direction: column; align-items: flex-start; gap: 18px; }
+      .nav-links.open { display: flex; }
+      .hero { padding: 80px 0 70px; }
+      .hero-meta { margin-top: 42px; gap: 14px 18px; }
+      .section { padding: 75px 0; }
+      .section-head, .skills-layout, .contact-grid { grid-template-columns: 1fr; gap: 18px; }
+      .section-head { margin-bottom: 33px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 285px; }
+      .about-grid { grid-template-columns: 1fr; gap: 34px; }
+      .experience-item { grid-template-columns: 1fr; gap: 8px; }
+      .experience-place { text-align: left; }
+      .skill-groups { gap: 28px 18px; }
+      .contact { padding: 75px 0 65px; }
+    }
+    @media (max-width: 420px) { .skill-groups { grid-template-columns: 1fr; } .footer-inner { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Maximilián Nyíri, home"><span class="brand-mark">MN</span><span>Maximilián Nyíri</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#projects">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a class="nav-cta" href="#contact">Contact ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="eyebrow">Software engineering · Applied AI</div>
+      <h1>Building useful<br><em>things with code.</em></h1>
+      <p class="hero-copy">I’m a Computer Science Engineer and Artificial Intelligence MSc student. I build software, automation, and applied machine learning systems, with experience in production IT/OT environments.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#projects">Explore selected work <span class="arrow">↓</span></a>
+        <a class="button" href="mailto:nyirimaxi@gmail.com">Get in touch <span class="arrow">↗</span></a>
+      </div>
+      <div class="hero-meta"><span>Based in Hungary</span><span>Open to remote / relocation</span><span>Python · C++ · AI/ML</span></div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-head reveal"><div class="section-index">01 / SELECTED WORK</div><div><h2 class="section-title">Projects with a practical purpose.</h2><p class="section-intro">A selection of software and AI projects, from personal finance automation to evolutionary learning systems.</p></div></div>
+        <div class="project-grid">
+          <article class="project-card featured reveal">
+            <div class="project-top"><span class="project-number">01</span><span class="project-type">Applied ML · Full stack</span></div>
+            <h3>SMS Transaction Tracker</h3>
+            <p>A personal finance tool that captures bank SMS messages, extracts transactions, and classifies spending. Includes a dashboard, manual relabeling, and model retraining.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">TF-IDF</span><span class="tag">SQLite</span><span class="tag">Docker</span></div>
+            <a class="project-link" href="https://github.com/NyiriMaxi/Transaction-Tracker" target="_blank" rel="noreferrer">View repository <span>↗</span></a>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-top"><span class="project-number">02</span><span class="project-type">Evolutionary algorithms</span></div>
+            <h3>GeneticDodge</h3>
+            <p>A real-time simulation where a population of AI agents learns to avoid falling obstacles. Survival time guides selection, crossover, and mutation across generations.</p>
+            <div class="tags"><span class="tag">C++17</span><span class="tag">SFML</span><span class="tag">Neural networks</span><span class="tag">Genetic algorithms</span></div>
+            <a class="project-link" href="https://github.com/NyiriMaxi/GeneticDodge" target="_blank" rel="noreferrer">View repository <span>↗</span></a>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-top"><span class="project-number">03</span><span class="project-type">NLP · Deep learning</span></div>
+            <h3>Multilingual Language Detection</h3>
+            <p>A CNN-based application that predicts which of 17 languages a passage is written in, trained on a dataset of more than 10,000 text samples.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">CUDA</span><span class="tag">NLP</span></div>
+            <a class="project-link" href="https://github.com/NyiriMaxi/NLP-with-GPU-and-CNN" target="_blank" rel="noreferrer">View repository <span>↗</span></a>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-top"><span class="project-number">04</span><span class="project-type">Computer vision · Explainable AI</span></div>
+            <h3>Dog Breed Identification</h3>
+            <p>A CNN fine-tuned on the Stanford Dogs dataset, with prediction-gradient heatmaps to show which image regions influenced a result. The ML backend connects to a Flutter Android app through Flask and Firebase.</p>
+            <div class="tags"><span class="tag">Inception-ResNet-V2</span><span class="tag">CUDA</span><span class="tag">Flask</span><span class="tag">Flutter</span><span class="tag">XAI</span></div>
+            <div class="project-link" aria-label="Project details from CV; source repository is currently empty">Project details from CV <span>·</span> source repository is empty</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-head reveal"><div class="section-index">02 / ABOUT</div><div><h2 class="section-title">Engineering grounded in real-world systems.</h2></div></div>
+        <div class="about-grid reveal">
+          <div class="about-copy">
+            <p>I’m a Computer Science Engineer with hands-on experience building production software, automation, data pipelines, and monitoring systems. At GE Vernova, I helped develop a production data-uploading solution that progressed from prototype to continued production use.</p>
+            <p>My work has included Python and Bash automation, Python and C++ software for Raspberry Pi and microcontrollers, and troubleshooting across Linux systems and IT/OT networks. I enjoy taking a problem from data capture through processing and into a tool people can use.</p>
+            <p>I’m currently pursuing an MSc in Artificial Intelligence at Eötvös Loránd University. My academic and personal work spans machine learning, deep learning, NLP, computer vision, robotics, and multi-agent systems.</p>
+          </div>
+          <blockquote class="pullquote">“I like building systems that make complex work easier to understand and use.”<span>APPROACH</span></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap">
+        <div class="section-head reveal"><div class="section-index">03 / EXPERIENCE & EDUCATION</div><div><h2 class="section-title">Experience that connects software and operations.</h2></div></div>
+        <div class="experience-list reveal">
+          <article class="experience-item"><div class="experience-date">MAR 2026 — SEP 2026</div><div><h3>OT Technician</h3><p>Production data tools, Python/Bash automation, Raspberry Pi software, monitoring, PostgreSQL, Linux, and networking.</p></div><div class="experience-place">GE Vernova</div></article>
+          <article class="experience-item"><div class="experience-date">JUN 2025 — SEP 2025</div><div><h3>OT Support Programmer · Internship</h3><p>Production data-upload prototype, Python/C++ development, Docker, Prometheus, Grafana, and data analysis.</p></div><div class="experience-place">GE Vernova</div></article>
+          <article class="experience-item"><div class="experience-date">SEP 2026 — PRESENT</div><div><h3>MSc Artificial Intelligence</h3><p>Machine learning, deep learning, NLP, computer vision, robotics, and multi-agent systems.</p></div><div class="experience-place">Eötvös Loránd University</div></article>
+          <article class="experience-item"><div class="experience-date">SEP 2022 — JAN 2026</div><div><h3>BSc Computer Science Engineering</h3><p>Overall classification: 4.75/5 · Diploma grade: 5/5.</p></div><div class="experience-place">Óbuda University</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="skills-layout reveal"><div class="section-index">04 / TOOLKIT</div><div class="skill-groups">
+          <div class="skill-group"><h3>Programming</h3><p>Python · C++ · C# · Bash · SQL</p></div>
+          <div class="skill-group"><h3>AI & data</h3><p>PyTorch · TensorFlow · CUDA · Deep learning · NLP · Computer vision · XAI</p></div>
+          <div class="skill-group"><h3>Backend & apps</h3><p>Flask · REST APIs · PostgreSQL · SQLite · Firebase · Flutter · Unity</p></div>
+          <div class="skill-group"><h3>Systems & delivery</h3><p>Linux · Docker · GitHub Actions · CI/CD · Prometheus · Grafana · Networking</p></div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid reveal">
+        <div class="section-index">05 / CONTACT</div>
+        <div><h2>Have a project in <em>mind?</em></h2><div class="contact-row">
+          <a class="button primary" href="mailto:nyirimaxi@gmail.com">Email me <span class="arrow">↗</span></a>
+          <a class="button" href="https://www.linkedin.com/in/maxi-nyiri" target="_blank" rel="noreferrer">LinkedIn <span class="arrow">↗</span></a>
+          <a class="button" href="https://github.com/NyiriMaxi" target="_blank" rel="noreferrer">GitHub <span class="arrow">↗</span></a>
+        </div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>© <span id="year">2026</span> Maximilián Nyíri</span><span>Designed and built with HTML, CSS & JavaScript</span></div></footer>
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const open = menuButton.getAttribute('aria-expanded') !== 'true';
+      menuButton.setAttribute('aria-expanded', String(open));
+      navLinks.classList.toggle('open', open);
+    });
+    navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }));
+    document.querySelector('#year').textContent = new Date().getFullYear();
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      }), { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+    } else {
+      document.querySelectorAll('.reveal').forEach((element) => element.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>
