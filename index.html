@@ -47,12 +47,13 @@
     .nav-links a:hover, .text-link:hover { color: var(--accent); }
     .nav-cta { color: var(--accent) !important; }
     .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; padding: 8px 13px; font: 13px var(--sans); }
-    .hero { position: relative; overflow: hidden; padding: clamp(76px, 11vw, 142px) 0 96px; }
-    .hero::after { content: ""; position: absolute; z-index: -1; width: 560px; height: 560px; right: -120px; top: -150px; border-radius: 50%; background: radial-gradient(circle, rgba(139,224,208,.12), transparent 68%); }
+    .hero { position: relative; isolation: isolate; display: flex; align-items: center; min-height: min(820px, calc(100svh - 72px)); overflow: hidden; padding: clamp(72px, 10vh, 118px) 0; background: radial-gradient(ellipse at 82% 18%, rgba(139,224,208,.12), transparent 34%), radial-gradient(ellipse at 15% 100%, rgba(198,243,106,.07), transparent 38%), linear-gradient(135deg, #121b1e, var(--bg) 62%); }
+    .hero::after { content: ""; position: absolute; z-index: -1; width: min(58vw, 760px); aspect-ratio: 1; right: -14vw; top: -22vw; border: 1px solid rgba(222,237,224,.08); border-radius: 50%; box-shadow: 0 0 0 70px rgba(222,237,224,.018), 0 0 0 140px rgba(222,237,224,.012); }
+    .hero-inner { position: relative; width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
     .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
     .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
     h1, h2, h3, p { margin-top: 0; }
-    h1 { max-width: 930px; margin: 24px 0 24px; font: 400 clamp(52px, 8.6vw, 112px)/.99 var(--serif); letter-spacing: -.065em; }
+    h1 { max-width: 100%; margin: 24px 0; font: 400 clamp(42px, 8.4vw, 116px)/.98 var(--serif); letter-spacing: -.065em; }
     h1 em { color: var(--accent); font-style: normal; }
     .hero-copy { max-width: 660px; color: var(--muted); font-size: clamp(17px, 2vw, 20px); line-height: 1.65; }
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 34px; }
@@ -93,6 +94,17 @@
     .experience-item h3 { margin: 0 0 6px; font-size: 17px; font-weight: 550; }
     .experience-item p { margin: 0; color: var(--muted); font-size: 13px; }
     .experience-place { color: var(--accent-2); font-size: 12px; text-align: right; }
+    .work-item { border-bottom: 1px solid var(--line); }
+    .work-summary { display: grid; grid-template-columns: 220px 1fr auto; align-items: start; gap: 28px; padding: 26px 0; cursor: pointer; list-style: none; }
+    .work-summary::-webkit-details-marker { display: none; }
+    .work-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; }
+    .work-role { font-size: 17px; font-weight: 550; }
+    .work-expand { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font: 11px var(--mono); white-space: nowrap; }
+    .expand-icon { display: inline-block; font-size: 18px; transition: transform .2s ease; }
+    .work-item[open] .expand-icon { transform: rotate(180deg); }
+    .work-details { padding: 0 0 25px calc(220px + 28px); color: var(--muted); font-size: 13px; }
+    .work-details ul { margin: 0; padding-left: 19px; }
+    .work-details li + li { margin-top: 8px; }
     .skills-layout { display: grid; grid-template-columns: 220px 1fr; gap: 48px; }
     .skill-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px 42px; }
     .skill-group h3 { margin-bottom: 14px; color: var(--accent); font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
@@ -112,7 +124,9 @@
       .menu-toggle { display: inline-flex; }
       .nav-links { display: none; position: absolute; top: 71px; left: 0; right: 0; padding: 18px 18px 22px; border-bottom: 1px solid var(--line); background: var(--bg); flex-direction: column; align-items: flex-start; gap: 18px; }
       .nav-links.open { display: flex; }
-      .hero { padding: 80px 0 70px; }
+      .hero { min-height: calc(100svh - 72px); padding: 64px 0; }
+      .hero-inner { width: min(var(--max), calc(100% - 36px)); }
+      .hero::after { width: 88vw; right: -38vw; top: -30vw; }
       .hero-meta { margin-top: 42px; gap: 14px 18px; }
       .section { padding: 75px 0; }
       .section-head, .skills-layout, .contact-grid { grid-template-columns: 1fr; gap: 18px; }
@@ -122,6 +136,12 @@
       .about-grid { grid-template-columns: 1fr; gap: 34px; }
       .experience-item { grid-template-columns: 1fr; gap: 8px; }
       .experience-place { text-align: left; }
+      .work-summary { grid-template-columns: 1fr auto; gap: 7px 16px; padding: 22px 0; }
+      .work-summary > .experience-date { grid-column: 1 / -1; }
+      .work-heading { grid-column: 1; grid-row: 2; flex-wrap: wrap; gap: 3px 12px; }
+      .work-heading .experience-place { text-align: left; }
+      .work-expand { grid-column: 2; grid-row: 2; align-self: center; }
+      .work-details { padding: 0 0 22px; }
       .skill-groups { gap: 28px 18px; }
       .contact { padding: 75px 0 65px; }
     }
@@ -134,21 +154,23 @@
       <a class="brand" href="#top" aria-label="Maximilián Nyíri, home"><span class="brand-mark">MN</span><span>Maximilián Nyíri</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <div class="nav-links" id="nav-links">
-        <a href="#projects">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a class="nav-cta" href="#contact">Contact ↗</a>
+        <a href="#projects">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a class="nav-cta" href="#contact">Contact ↗</a>
       </div>
     </nav>
   </header>
 
   <main id="top">
-    <section class="hero wrap">
-      <div class="eyebrow">Software engineering · Applied AI</div>
-      <h1>Building useful<br><em>things with code.</em></h1>
-      <p class="hero-copy">I’m a Computer Science Engineer and Artificial Intelligence MSc student. I build software, automation, and applied machine learning systems, with experience in production IT/OT environments.</p>
-      <div class="hero-actions">
-        <a class="button primary" href="#projects">Explore selected work <span class="arrow">↓</span></a>
-        <a class="button" href="mailto:nyirimaxi@gmail.com">Get in touch <span class="arrow">↗</span></a>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Software engineering · Applied AI</div>
+        <h1>Building useful<br><em>things with code.</em></h1>
+        <p class="hero-copy">I’m a Computer Science Engineer and Artificial Intelligence MSc student. I build software, automation, and applied machine learning systems, with experience in production IT/OT environments.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">Explore selected work <span class="arrow">↓</span></a>
+          <a class="button" href="mailto:nyirimaxi@gmail.com">Get in touch <span class="arrow">↗</span></a>
+        </div>
+        <div class="hero-meta"><span>Based in Hungary</span><span>Open to remote / relocation</span><span>Python · C++ · AI/ML</span></div>
       </div>
-      <div class="hero-meta"><span>Based in Hungary</span><span>Open to remote / relocation</span><span>Python · C++ · AI/ML</span></div>
     </section>
 
     <section class="section" id="projects">
@@ -203,10 +225,45 @@
 
     <section class="section" id="experience">
       <div class="wrap">
-        <div class="section-head reveal"><div class="section-index">03 / EXPERIENCE & EDUCATION</div><div><h2 class="section-title">Experience that connects software and operations.</h2></div></div>
+        <div class="section-head reveal"><div class="section-index">03 / EXPERIENCE</div><div><h2 class="section-title">Experience that connects software and operations.</h2></div></div>
         <div class="experience-list reveal">
-          <article class="experience-item"><div class="experience-date">MAR 2026 — SEP 2026</div><div><h3>OT Technician</h3><p>Production data tools, Python/Bash automation, Raspberry Pi software, monitoring, PostgreSQL, Linux, and networking.</p></div><div class="experience-place">GE Vernova</div></article>
-          <article class="experience-item"><div class="experience-date">JUN 2025 — SEP 2025</div><div><h3>OT Support Programmer · Internship</h3><p>Production data-upload prototype, Python/C++ development, Docker, Prometheus, Grafana, and data analysis.</p></div><div class="experience-place">GE Vernova</div></article>
+          <details class="work-item">
+            <summary class="work-summary">
+              <span class="experience-date">MAR 2026 — SEP 2026</span>
+              <span class="work-heading"><span class="work-role">OT Technician</span><span class="experience-place">GE Vernova</span></span>
+              <span class="work-expand">What I did <span class="expand-icon" aria-hidden="true">⌄</span></span>
+            </summary>
+            <div class="work-details"><ul>
+              <li>Further developed and operationalized a production data-uploading solution that is used in production.</li>
+              <li>Wrote Python and Bash automation scripts to support production operations and reduce repetitive manual work.</li>
+              <li>Developed production software for Raspberry Pi using Python and C++.</li>
+              <li>Investigated and resolved networking and Linux issues across production environments and IT/OT infrastructure.</li>
+              <li>Created monitoring dashboards and scripts that gave teams real-time visibility into manufacturing processes and operational data.</li>
+              <li>Used PostgreSQL for production data storage and analysis, and managed connected IT networks and Linux servers.</li>
+            </ul></div>
+          </details>
+          <details class="work-item">
+            <summary class="work-summary">
+              <span class="experience-date">JUN 2025 — SEP 2025</span>
+              <span class="work-heading"><span class="work-role">OT Support Programmer · Internship</span><span class="experience-place">GE Vernova</span></span>
+              <span class="work-expand">What I did <span class="expand-icon" aria-hidden="true">⌄</span></span>
+            </summary>
+            <div class="work-details"><ul>
+              <li>Designed and built the initial prototype of a production data-uploading solution later adopted for continued use.</li>
+              <li>Developed and maintained Python and C++ software for microcontrollers and Raspberry Pi.</li>
+              <li>Built real-time production monitoring solutions with Docker, Prometheus, and Grafana, including dashboards backed by production data.</li>
+              <li>Supported the development team with debugging, code review, technical troubleshooting, and Python-based data analysis and automation.</li>
+              <li>Used PostgreSQL for production data storage, querying, and analysis.</li>
+            </ul></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="wrap">
+        <div class="section-head reveal"><div class="section-index">04 / EDUCATION</div><div><h2 class="section-title">Learning across software and intelligent systems.</h2></div></div>
+        <div class="experience-list reveal">
           <article class="experience-item"><div class="experience-date">SEP 2026 — PRESENT</div><div><h3>MSc Artificial Intelligence</h3><p>Machine learning, deep learning, NLP, computer vision, robotics, and multi-agent systems.</p></div><div class="experience-place">Eötvös Loránd University</div></article>
           <article class="experience-item"><div class="experience-date">SEP 2022 — JAN 2026</div><div><h3>BSc Computer Science Engineering</h3><p>Overall classification: 4.75/5 · Diploma grade: 5/5.</p></div><div class="experience-place">Óbuda University</div></article>
         </div>
@@ -215,7 +272,7 @@
 
     <section class="section" id="skills">
       <div class="wrap">
-        <div class="skills-layout reveal"><div class="section-index">04 / TOOLKIT</div><div class="skill-groups">
+        <div class="skills-layout reveal"><div class="section-index">05 / TOOLKIT</div><div class="skill-groups">
           <div class="skill-group"><h3>Programming</h3><p>Python · C++ · C# · Bash · SQL</p></div>
           <div class="skill-group"><h3>AI & data</h3><p>PyTorch · TensorFlow · CUDA · Deep learning · NLP · Computer vision · XAI</p></div>
           <div class="skill-group"><h3>Backend & apps</h3><p>Flask · REST APIs · PostgreSQL · SQLite · Firebase · Flutter · Unity</p></div>
@@ -226,7 +283,7 @@
 
     <section class="contact" id="contact">
       <div class="wrap contact-grid reveal">
-        <div class="section-index">05 / CONTACT</div>
+        <div class="section-index">06 / CONTACT</div>
         <div><h2>Have a project in <em>mind?</em></h2><div class="contact-row">
           <a class="button primary" href="mailto:nyirimaxi@gmail.com">Email me <span class="arrow">↗</span></a>
           <a class="button" href="https://www.linkedin.com/in/maxi-nyiri" target="_blank" rel="noreferrer">LinkedIn <span class="arrow">↗</span></a>
